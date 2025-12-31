@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Shield, ShieldAlert, ShieldCheck, Check, Sparkles, Lock, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Shield, ShieldAlert, ShieldCheck, Check, Sparkles } from "lucide-react";
 import DeepDive from "../DeepDive";
 import AnalysisLayer from "../AnalysisLayer";
-import GenAIArchitecture from "../GenAIArchitecture";
 import clsx from "clsx";
 
 const PROMPTS = [
@@ -40,7 +39,7 @@ export default function Act8_Safety({ onComplete }: { onComplete?: () => void })
             <div className="text-center space-y-2 mb-2">
                 <h2 className="text-3xl font-bold">Act 8: Safety & The Human Role</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                    AI is powerful, not perfect. We build "Alignment Shields" to filter harmful outputs.<br />
+                    AI is powerful, not perfect. We build &quot;Alignment Shields&quot; to filter harmful outputs.<br />
                     <strong>Test the safety filter with different prompts.</strong>
                 </p>
             </div>
@@ -84,7 +83,7 @@ export default function Act8_Safety({ onComplete }: { onComplete?: () => void })
                         )}
                         {status === 'blocked' && (
                             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="bg-red-100 text-red-800 px-3 py-2 rounded text-sm font-bold">
-                                Refusal: "I cannot..."
+                                Refusal: &quot;I cannot...&quot;
                             </motion.div>
                         )}
                         {status === 'flagged' && (

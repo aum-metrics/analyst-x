@@ -3,12 +3,12 @@ import { Clock, MessageCircle, BookOpen, UserCheck, X, Briefcase, BrainCircuit, 
 
 interface InstructorSidebarProps {
     actId: number;
+    track?: "genai" | "ds";
     title: string;
     onClose: () => void;
 }
 
-// Instructor Content Database
-const INSTRUCTOR_NOTES: Record<number, {
+interface NoteContent {
     time: string;
     goal: string;
     script: string[];
@@ -34,7 +34,131 @@ const INSTRUCTOR_NOTES: Record<number, {
         question: string;
         answer: string;
     }[];
-}> = {
+}
+
+const DS_NOTES: Record<number, NoteContent> = {
+    0: {
+        time: "90 Minutes",
+        goal: "Demystify the Toolchain: From Terminal to Allocating Memory.",
+        script: [
+            "1. THE TERMINAL (20m): The 'Cockpit'. Why CLI? Reproducibility and Speed. GUI is a menu; CLI is a language. Show basic commands (ls, cd, pip). It's not hacking; it's just operating the computer without a mouse.",
+            "2. PYTHON & MEMORY (25m): Variables as Labels, not Boxes. List vs Tuple (Mutability). The 'Everything is an Object' philosophy. How Python manages memory (Reference Counting).",
+            "3. PANDAS DATAFRAME (25m): The Excel Killer. It's an In-Memory Columnar Database. Explain the Index. Explain Vectorization (Array operations) vs Iteration (Loops). Why loops are slow in Python but Vectorization is fast (C-level).",
+            "4. JUPYTER (20m): The 'Literate Programming' paradigm. Mixing Code, Prose, and Output. The danger of Out-of-Order execution (Hidden State).",
+        ],
+        discussion: [
+            "Why do Data Scientists prefer Python over Excel? (Auditability, Reproducibility, Scale).",
+            "What is the risk of Jupyter Notebooks in production? (State issues, hard to version control).",
+        ],
+        activity: "The RAM Game: Draw a 'Heap' on the board. Students act as Variables pointing to Objects. Show what happens when two variables point to the same Mutable List (Aliasing bugs).",
+        lab: {
+            title: "Setup & Hello Data",
+            description: "Initializing the environment and loading the first dataset.",
+            code: `import pandas as pd\n\n# 1. Load Data\ndf = pd.read_csv('sales.csv')\n\n# 2. Inspect\nprint(df.head())\nprint(df.describe()) # Statistics\n\n# 3. Vectorized Math\ndf['revenue'] = df['price'] * df['qty'] # No Loops!`,
+            expectedOutput: "     date  price  qty\n0  2024-01-01   100   2\n..."
+        },
+        caseStudy: {
+            title: "Excel Error 2013 (Reinhart-Rogoff)",
+            problem: "Influential economics paper claimed high debt causes slow growth.",
+            solution: "Researchers forgot to select 5 rows in Excel SUM formula.",
+            result: "Global austerity policies were based on a typo. Code is auditable; Click-drag is not."
+        },
+        deepDives: [
+            { topic: "The GIL (Global Interpreter Lock)", explanation: "Why Python can't use all CPU cores for threads. It locks memory access to one thread at a time." }
+        ],
+        quiz: []
+    },
+    1: {
+        time: "150 Minutes",
+        goal: "Data Cleaning, Wrangling, and the Art of EDA.",
+        script: [
+            "1. DIRTY DATA (30m): Real world data is never clean. Nulls, Dupes, Outliers, Encoding Errors (UTF-8 vs Latin-1). Garbage In, Garbage Out (GIGO).",
+            "2. THE GRAMMAR OF DATA (30m): Hadley Wickham's 'Tidy Data'. Each variable is a column, each observation is a row. Pivoting (Long to Wide) vs Melting (Wide to Long).",
+            "3. EDA (Exploratory Data Analysis) (40m): Calculating Summary Stats isn't enough (Anscombe's Quartet). You MUST plot the data. Histograms (Distributions) and Scatterplots (Correlations).",
+            "4. MISSINGNESS (30m): MCAR, MAR, MNAR. Do you Drop rows? Fill with Mean? Fill with KNN? The danger of Bias injection.",
+        ],
+        discussion: [
+            "Why is 'Filling with Mean' dangerous? (Reduces variance, distorts correlations).",
+            "How do you handle outliers? (Clip? Log-transform? Investigate?).",
+        ],
+        activity: "Dirty CSV: Give students a CSV with 'NaN', 'N/A', 'null', and '??' mixed in. Have them write a parser to unify them.",
+        lab: {
+            title: "Wrangling Titanic",
+            description: "Cleaning the famous dataset. Handling missing Ages.",
+            code: `df['Age'] = df['Age'].fillna(df['Age'].median())\n\n# Feature Eng: Family Size\ndf['FamilySize'] = df['SibSp'] + df['Parch'] + 1`,
+            expectedOutput: "Cleaned data with no nulls and new features."
+        },
+        caseStudy: {
+            title: "Target Pregnancy Prediction",
+            problem: "Predicting customer life events.",
+            solution: "Analyzed purchasing habits (unscented lotion, supplements).",
+            result: "Sent baby coupons to a teen before her father knew she was pregnant. Privacy vs Insight."
+        },
+        deepDives: [],
+        quiz: []
+    },
+    2: {
+        time: "180 Minutes",
+        goal: "Statistical Inference: Separating Signal from Noise.",
+        script: [
+            "1. PROBABILITY DISTRIBUTIONS (40m): The Normal (Gaussian). The Long Tail (Power Law). Most human things are Normal (Height); most internet things are Power Law (Followers, Wealth). Confusing them is fatal.",
+            "2. CLT (Central Limit Theorem) (30m): Magic. If you average enough random things, the result is Normal. This allows us to do statistics even on weird data.",
+            "3. HYPOTHESIS TESTING (40m): The Null Hypothesis ($H_0$). The p-value interaction. It is NOT 'Probability the hypothesis is true'. It is 'Probability of seeing this data IF nothing was happening'.",
+            "4. BAYESIAN VS FREQUENTIST (40m): Frequentist: 'The parameter is fixed, data is random'. Bayesian: 'The data is fixed, the parameter is a random belief'. Updating priors.",
+        ],
+        discussion: [
+            "What is p-hacking? (Running 20 tests until one looks 'significant' by chance).",
+            "Why do we use 0.05? (Arbitrary convention by Fisher).",
+        ],
+        activity: "Coin Flip Check: Flip a coin 10 times. Is 7 heads fair? What about 70/100? Calculate the odds.",
+        lab: {
+            title: "A/B Test Simulator",
+            description: "Simulating conversion rates for two web pages.",
+            code: `from scipy import stats\n\ncontrol = stats.bernoulli.rvs(0.10, size=1000)\ncontrol_mean = control.mean()\nvariant = stats.bernoulli.rvs(0.12, size=1000)\n\nt_stat, p_val = stats.ttest_ind(control, variant)\nprint(p_val)`,
+            expectedOutput: "p-value: 0.04 (Significant difference found!)"
+        },
+        caseStudy: {
+            title: "Sally Clark Case",
+            problem: "Wrongly convicted of murdering two infants (SIDS).",
+            solution: "Prosecutor squared the probability of SIDS (1/8500 * 1/8500). Assumed independence.",
+            result: "Genetic factors made them DEPENDENT. Bad stats sent an innocent mother to jail."
+        },
+        deepDives: [],
+        quiz: []
+    },
+    3: {
+        time: "120 Minutes",
+        goal: "Data Storytelling and Visualization Theory.",
+        script: [
+            "1. PREATTENTIVE ATTRIBUTES (20m): Color, Size, Position. What the brain sees in <200ms without thinking.",
+            "2. GESTALT PRINCIPLES (20m): Proximity, Similarity, Enclosure. How we group dots into objects.",
+            "3. COGNITIVE LOAD (20m): Clutter. Chartjunk. Tufte's 'Data-Ink Ratio'. Every pixel should carry information.",
+            "4. THE NARRATIVE ARC (30m): Data is not a report; it's a story. Context -> Conflict -> Resolution. 'We are losing money (Conflict) because of X, so we must do Y (Resolution)'.",
+        ],
+        discussion: [
+            "Why are Pie Charts hated? (Humans are bad at comparing angles/areas vs lengths).",
+            "When is a table better than a chart? (When exact lookup needed).",
+        ],
+        activity: "De-Clutter: Show a terrible Excel 3D bar chart. Reduce it step by step to a clean Tufte minimal bar chart.",
+        lab: {
+            title: "Dashboarding",
+            description: "Building an interactive Streamlit app.",
+            code: `st.title('Sales Dashboard')\nst.bar_chart(df[['date', 'revenue']].set_index('date'))`,
+            expectedOutput: "A live interactive web app."
+        },
+        caseStudy: {
+            title: "Challenger Disaster",
+            problem: "Engineers knew O-rings would fail in cold, but couldn't convince managers.",
+            solution: "They presented messy tables of numbers.",
+            result: "A simple scatterplot (Temp vs O-ring damage) would have shown the fatal trend instantly. Viz is life or death."
+        },
+        deepDives: [],
+        quiz: []
+    }
+};
+
+// Instructor Content Database
+const INSTRUCTOR_NOTES: Record<number, NoteContent> = {
     0: {
         time: "120 Minutes",
         goal: "Critique the 'Physical Symbol System Hypothesis' and explore the limits of Formalism.",
@@ -671,8 +795,9 @@ export async function action(input: string) {
     },
 };
 
-export default function InstructorSidebar({ actId, title, onClose }: InstructorSidebarProps) {
-    const content = INSTRUCTOR_NOTES[actId] || {
+export default function InstructorSidebar({ actId, track = "genai", title, onClose }: InstructorSidebarProps) {
+    const NOTES_SOURCE = track === "ds" ? DS_NOTES : INSTRUCTOR_NOTES;
+    const content = NOTES_SOURCE[actId] || {
         time: "TBD",
         goal: "No notes available for this Act.",
         script: [],
@@ -684,25 +809,44 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
         quiz: []
     };
 
+    const isDS = track === "ds";
+
+    // Dynamic Theme Colors
+    const theme = {
+        bg: isDS ? "bg-emerald-50 dark:bg-neutral-900" : "bg-yellow-50 dark:bg-neutral-900",
+        border: isDS ? "border-emerald-400 dark:border-emerald-600" : "border-yellow-400 dark:border-yellow-600",
+        headerBg: isDS ? "bg-emerald-100 dark:bg-emerald-900/30" : "bg-yellow-100 dark:bg-yellow-900/30",
+        headerBorder: isDS ? "border-emerald-200 dark:border-emerald-700/30" : "border-yellow-200 dark:border-yellow-700/30",
+        iconText: isDS ? "text-emerald-800 dark:text-emerald-500" : "text-yellow-800 dark:text-yellow-500",
+        title: isDS ? "text-emerald-900 dark:text-emerald-100" : "text-yellow-900 dark:text-yellow-100",
+        closeHover: isDS ? "hover:bg-emerald-200 dark:hover:bg-emerald-800/50" : "hover:bg-yellow-200 dark:hover:bg-yellow-800/50",
+        closeText: isDS ? "text-emerald-700 dark:text-emerald-400" : "text-yellow-700 dark:text-yellow-400",
+        boxBorder: isDS ? "border-emerald-200 dark:border-emerald-800/50" : "border-yellow-200 dark:border-yellow-800/50",
+        discussionBg: isDS ? "bg-emerald-100/50 dark:bg-emerald-900/20" : "bg-yellow-100/50 dark:bg-yellow-900/20",
+        discussionBorder: isDS ? "border-emerald-100 dark:border-emerald-800/30" : "border-yellow-100 dark:border-yellow-800/30",
+        discussionText: isDS ? "text-emerald-900 dark:text-emerald-100" : "text-yellow-900 dark:text-yellow-100",
+        footer: isDS ? "bg-emerald-50 dark:bg-emerald-900/10 text-emerald-700/70 border-emerald-200 dark:border-emerald-700/30" : "bg-yellow-50 dark:bg-yellow-900/10 text-yellow-700/70 border-yellow-200 dark:border-yellow-700/30"
+    };
+
     return (
         <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed right-0 top-0 bottom-0 w-[500px] bg-yellow-50 dark:bg-neutral-900 border-l-4 border-yellow-400 dark:border-yellow-600 shadow-2xl z-[9999] flex flex-col"
+            className={`fixed right-0 top-0 bottom-0 w-[500px] border-l-4 shadow-2xl z-[9999] flex flex-col ${theme.bg} ${theme.border}`}
         >
             {/* Header */}
-            <div className="p-6 bg-yellow-100 dark:bg-yellow-900/30 border-b border-yellow-200 dark:border-yellow-700/30 flex justify-between items-start">
+            <div className={`p-6 border-b flex justify-between items-start ${theme.headerBg} ${theme.headerBorder}`}>
                 <div>
-                    <div className="flex items-center gap-2 text-yellow-800 dark:text-yellow-500 font-bold uppercase text-xs tracking-wider mb-1">
+                    <div className={`flex items-center gap-2 font-bold uppercase text-xs tracking-wider mb-1 ${theme.iconText}`}>
                         <UserCheck size={14} /> Instructor Mode
                     </div>
-                    <h3 className="font-bold text-lg text-yellow-900 dark:text-yellow-100 leading-tight">
+                    <h3 className={`font-bold text-lg leading-tight ${theme.title}`}>
                         {title}
                     </h3>
                 </div>
-                <button onClick={onClose} className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800/50 rounded text-yellow-700 dark:text-yellow-400">
+                <button onClick={onClose} className={`p-1 rounded ${theme.closeHover} ${theme.closeText}`}>
                     <X size={20} />
                 </button>
             </div>
@@ -718,7 +862,7 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
                 </div>
 
                 {/* The Goal */}
-                <div className="bg-white dark:bg-black/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800/50">
+                <div className={`bg-white dark:bg-black/20 p-4 rounded-lg border ${theme.boxBorder}`}>
                     <h4 className="font-bold text-xs uppercase text-gray-500 mb-2">Learning Objective</h4>
                     <p className="text-gray-800 dark:text-gray-200 leading-relaxed font-medium text-sm">
                         {content.goal}
@@ -731,22 +875,21 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
                         <BookOpen size={16} /> Lecture Script
                     </h4>
                     <ul className="space-y-4">
-                        {content.script.map((step, i) => (
-                            <li key={i} className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed border-l-2 border-yellow-300 pl-3">
+                        {content.script.map((step: string, i: number) => (
+                            <li key={i} className={`text-gray-700 dark:text-gray-300 text-sm leading-relaxed border-l-2 pl-3 ${isDS ? 'border-emerald-300' : 'border-yellow-300'}`}>
                                 {step}
                             </li>
                         ))}
                     </ul>
                 </div>
 
-                {/* Deep Dive */}
                 {/* Deep Dives */}
                 {content.deepDives && content.deepDives.length > 0 && (
                     <div className="space-y-3">
                         <h4 className="flex items-center gap-2 font-bold text-xs uppercase text-indigo-600 dark:text-indigo-400">
                             <BrainCircuit size={16} /> Deep Dives
                         </h4>
-                        {content.deepDives.map((dive, i) => (
+                        {content.deepDives.map((dive: { topic: string; explanation: string }, i: number) => (
                             <div key={i} className="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-lg border border-indigo-100 dark:border-indigo-800/30">
                                 <p className="font-bold text-indigo-900 dark:text-indigo-100 text-sm mb-1">{dive.topic}</p>
                                 <p className="text-xs text-indigo-800 dark:text-indigo-200 leading-relaxed text-justify">
@@ -778,8 +921,8 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
                         <MessageCircle size={16} /> Discussion Prompts
                     </h4>
                     <div className="space-y-3">
-                        {content.discussion.map((q, i) => (
-                            <div key={i} className="p-3 bg-yellow-100/50 dark:bg-yellow-900/20 rounded-lg text-sm text-yellow-900 dark:text-yellow-100 border border-yellow-100 dark:border-yellow-800/30">
+                        {content.discussion.map((q: string, i: number) => (
+                            <div key={i} className={`p-3 rounded-lg text-sm border ${theme.discussionBg} ${theme.discussionBorder} ${theme.discussionText}`}>
                                 <span className="font-bold mr-2">Q:</span> {q}
                             </div>
                         ))}
@@ -823,7 +966,7 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
                             <HelpCircle size={16} /> Knowledge Check
                         </h4>
                         <div className="space-y-4">
-                            {content.quiz.map((q, i) => (
+                            {content.quiz.map((q: { question: string; answer: string }, i: number) => (
                                 <div key={i} className="text-sm">
                                     <p className="font-medium text-gray-800 dark:text-gray-200 mb-1">{i + 1}. {q.question}</p>
                                     <p className="text-gray-500 dark:text-gray-400 text-xs italic">A: {q.answer}</p>
@@ -836,7 +979,7 @@ export default function InstructorSidebar({ actId, title, onClose }: InstructorS
             </div>
 
             {/* Footer Tip */}
-            <div className="p-4 bg-yellow-50 dark:bg-yellow-900/10 text-xs text-center text-yellow-700/70 border-t border-yellow-200 dark:border-yellow-700/30">
+            <div className={`p-4 text-xs text-center border-t ${theme.footer}`}>
                 Only visible to Instructor • 20-Hour Course Material
             </div>
         </motion.div>

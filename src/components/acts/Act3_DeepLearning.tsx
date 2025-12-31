@@ -2,18 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Layers, Eye, Brain } from "lucide-react";
+import { Layers, Eye, Brain } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
 // Simulating Feature Detection
-const LAYERS = [
-    { id: "input", label: "Raw Input", color: "bg-gray-200" },
-    { id: "edges", label: "Edges", color: "bg-blue-200" },
-    { id: "shapes", label: "Shapes", color: "bg-purple-200" },
-    { id: "features", label: "Complex Features", color: "bg-pink-200" },
-    { id: "output", label: "Classification", color: "bg-green-200" },
-];
+
 
 export default function Act3_DeepLearning({ onComplete }: { onComplete: () => void }) {
     const [isDeep, setIsDeep] = useState(false);
@@ -36,10 +30,10 @@ export default function Act3_DeepLearning({ onComplete }: { onComplete: () => vo
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-8">
 
             <div className="text-center space-y-2 mb-2">
-                <h2 className="text-3xl font-bold">Act 3: Why "Deep"?</h2>
+                <h2 className="text-3xl font-bold">Act 3: Why &quot;Deep&quot;?</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
                     Shallow networks struggle with raw data. Deep networks build a hierarchy of understanding.<br />
-                    <strong>Toggle "Deep Mode" to see how layers extract features.</strong>
+                    <strong>Toggle &quot;Deep Mode&quot; to see how layers extract features.</strong>
                 </p>
             </div>
 
@@ -233,7 +227,7 @@ class ConvNet(nn.Module):
     );
 }
 
-function LayerBox({ title, subtitle, active, delay, icon }: any) {
+function LayerBox({ title, subtitle, active, delay, icon }: { title: string, subtitle: string, active: boolean, delay: number, icon: string }) {
     return (
         <motion.div
             className="flex flex-col items-center gap-2"

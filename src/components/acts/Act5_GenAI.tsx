@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, RefreshCcw, Brain } from "lucide-react";
+import { Sparkles, RefreshCcw, Brain } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
@@ -58,10 +58,10 @@ export default function Act5_GenAI({ onComplete }: { onComplete: () => void }) {
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-8">
 
             <div className="text-center space-y-2 mb-2">
-                <h2 className="text-3xl font-bold">Act 5: It's Just Prediction</h2>
+                <h2 className="text-3xl font-bold">Act 5: It&apos;s Just Prediction</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                    Generative AI doesn't "know" anything. It predicts the next word based on probability.<br />
-                    <strong>Increase "Temperature" to make it creative (and crazy).</strong>
+                    Generative AI doesn&apos;t &quot;know&quot; anything. It predicts the next word based on probability.<br />
+                    <strong>Increase &quot;Temperature&quot; to make it creative (and crazy).</strong>
                 </p>
             </div>
 
@@ -100,12 +100,13 @@ export default function Act5_GenAI({ onComplete }: { onComplete: () => void }) {
                         {PREDICTIONS.map((p) => {
                             // Visualize how probability shifts with temp (visual trick only)
                             // High temp flattens distribution visually
-                            const adjustedWidth = temperature > 0.8 ? 20 + Math.random() * 40 : p.prob * 100;
+                            // Use deterministic value instead of Math.random() to avoid hydration mismatch/impure render
+                            const adjustedWidth = temperature > 0.8 ? 20 + (p.token.length * 7 % 40) : p.prob * 100;
 
                             return (
                                 <div key={p.token} className="flex flex-col gap-1">
                                     <div className="flex justify-between text-xs font-mono text-gray-500">
-                                        <span>"{p.token}"</span>
+                                        <span>&quot;{p.token}&quot;</span>
                                         <span>{(p.prob * 100).toFixed(1)}%</span>
                                     </div>
                                     <div className="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">

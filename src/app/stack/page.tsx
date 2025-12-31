@@ -1,7 +1,7 @@
 "use client";
 
 import GenAIArchitecture from "@/components/GenAIArchitecture";
-import { ArrowLeft, BookOpen, GraduationCap } from "lucide-react";
+import { ArrowLeft, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, Minus, Activity, Brain, Code, Zap } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import clsx from 'clsx';
 
 interface AnalysisLayerProps {
@@ -76,7 +76,17 @@ export default function AnalysisLayer({ mode }: AnalysisLayerProps) {
     );
 }
 
-function ModelCard({ name, role, color, strengths, weaknesses, bestFor, maturity }: any) {
+interface ModelCardProps {
+    name: string;
+    role: string;
+    color: string;
+    strengths: string[];
+    weaknesses: string[];
+    bestFor: string;
+    maturity: number;
+}
+
+function ModelCard({ name, role, color, strengths, weaknesses, bestFor }: ModelCardProps) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -117,7 +127,14 @@ function ModelCard({ name, role, color, strengths, weaknesses, bestFor, maturity
     );
 }
 
-function MaturityBar({ label, level, color, description }: any) {
+interface MaturityBarProps {
+    label: string;
+    level: number;
+    color: string;
+    description: string;
+}
+
+function MaturityBar({ label, level, color, description }: MaturityBarProps) {
     return (
         <div>
             <div className="flex justify-between items-end mb-2">

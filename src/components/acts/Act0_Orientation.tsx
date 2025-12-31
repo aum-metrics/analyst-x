@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ShieldAlert, Check, X } from "lucide-react";
+import { ShieldAlert, Check } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
@@ -14,7 +14,7 @@ const EMAILS = [
     { id: 5, subject: "V1AGAA discount for you", type: "spam", body: "Best prices on the market." },
 ];
 
-type Email = typeof EMAILS[0] & { blocked?: boolean };
+
 
 export default function Act0_Orientation({ onComplete }: { onComplete: () => void }) {
     const [rules, setRules] = useState([
@@ -23,35 +23,28 @@ export default function Act0_Orientation({ onComplete }: { onComplete: () => voi
         { id: "exclaim", label: 'Contains "!!!"', enabled: false },
     ]);
 
-    const [filteredEmails, setFilteredEmails] = useState<Email[]>(EMAILS);
+    const filteredEmails = EMAILS.map((email) => {
+        let blocked = false;
+        const sub = email.subject.toLowerCase();
+
+        if (rules.find(r => r.id === "free" && r.enabled) && sub.includes("free")) blocked = true;
+        if (rules.find(r => r.id === "caps" && r.enabled) && email.subject === email.subject.toUpperCase()) blocked = true;
+        if (rules.find(r => r.id === "exclaim" && r.enabled) && sub.includes("!!!")) blocked = true;
+
+        return { ...email, blocked };
+    });
     const [attempts, setAttempts] = useState(0);
     const [showDeepDive, setShowDeepDive] = useState(false);
 
-    // Filter logic
-    useEffect(() => {
-        const nextFiltered = EMAILS.map((email) => {
-            let blocked = false;
-            const sub = email.subject.toLowerCase();
 
-            if (rules.find(r => r.id === "free" && r.enabled) && sub.includes("free")) blocked = true;
-            if (rules.find(r => r.id === "caps" && r.enabled) && email.subject === email.subject.toUpperCase()) blocked = true;
-            if (rules.find(r => r.id === "exclaim" && r.enabled) && sub.includes("!!!")) blocked = true;
-
-            return { ...email, blocked };
-        });
-        setFilteredEmails(nextFiltered);
-    }, [rules]);
-
-    // Trigger Deep Dive after attempts
-    useEffect(() => {
-        if (attempts > 2) {
-            setShowDeepDive(true);
-        }
-    }, [attempts]);
 
     const toggleRule = (id: string) => {
         setRules(prev => prev.map(r => r.id === id ? { ...r, enabled: !r.enabled } : r));
-        setAttempts(prev => prev + 1);
+        setAttempts(prev => {
+            const next = prev + 1;
+            if (next > 2) setShowDeepDive(true);
+            return next;
+        });
     };
 
     return (

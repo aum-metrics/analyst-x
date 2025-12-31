@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Image as ImageIcon, Music, Type, Database } from "lucide-react";
+import { Music, Image as ImageIcon, Type, Database } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
@@ -42,8 +42,8 @@ export default function Act6_Multimodality({ onComplete }: { onComplete: () => v
             <div className="text-center space-y-2 mb-2">
                 <h2 className="text-3xl font-bold">Act 6: One Space to Rule Them All</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                    The model doesn't "see" or "hear". It converts everything into numbers.<br />
-                    <strong>Click inputs to map them into the "Embedding Space".</strong>
+                    The model doesn&apos;t &quot;see&quot; or &quot;hear&quot;. It converts everything into numbers.<br />
+                    <strong>Click inputs to map them into the &quot;Embedding Space&quot;.</strong>
                 </p>
             </div>
 
@@ -129,7 +129,7 @@ export default function Act6_Multimodality({ onComplete }: { onComplete: () => v
                         >
                             <div className="bg-blue-100 p-2 rounded text-blue-600"><Type size={20} /></div>
                             <div>
-                                <div className="font-bold text-sm">Upload "Dog"</div>
+                                <div className="font-bold text-sm">Upload &quot;Dog&quot;</div>
                                 <div className="text-xs text-gray-500">Text Embedding</div>
                             </div>
                         </button>
@@ -151,14 +151,14 @@ export default function Act6_Multimodality({ onComplete }: { onComplete: () => v
                         >
                             <div className="bg-blue-100 p-2 rounded text-blue-600"><Type size={20} /></div>
                             <div>
-                                <div className="font-bold text-sm">Upload "Ferrari"</div>
+                                <div className="font-bold text-sm">Upload &quot;Ferrari&quot;</div>
                                 <div className="text-xs text-gray-500">Text Embedding</div>
                             </div>
                         </button>
                     </div>
 
                     <div className="p-4 bg-indigo-50 dark:bg-indigo-900/10 rounded-lg text-sm text-indigo-800 dark:text-indigo-300 italic text-center">
-                        "Notice how 'Dog' text and 'Dog' image land nearby? They share the same meaning."
+                        &quot;Notice how &apos;Dog&apos; text and &apos;Dog&apos; image land nearby? They share the same meaning.&quot;
                     </div>
 
                     {allActive && !showDeepDive && (

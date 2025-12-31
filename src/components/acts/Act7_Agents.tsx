@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, MessageSquare, Cog, Calculator, Database, CheckCircle, Search, Hammer } from "lucide-react";
+import { motion } from "framer-motion";
+import { MessageSquare, Cog, Calculator, CheckCircle, Hammer } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 

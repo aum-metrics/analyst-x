@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Trophy, Play, RefreshCw, Bot, Brain } from "lucide-react";
+import { Trophy, Play, Bot, Brain } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
 const GRID_SIZE = 5;
-const CELL_SIZE = 60;
+
 
 export default function Act4_ReinforcementLearning({ onComplete }: { onComplete: () => void }) {
     const [agentPos, setAgentPos] = useState({ x: 0, y: 0 });
@@ -20,7 +20,6 @@ export default function Act4_ReinforcementLearning({ onComplete }: { onComplete:
 
     // Simple Q-Table simulation (mapping pos string "x,y" to best action)
     // In a real app this would be more complex, but here we simulate improvement.
-    const visitedRef = useRef<Set<string>>(new Set());
 
     const reset = () => {
         setAgentPos({ x: 0, y: 0 });
@@ -100,7 +99,7 @@ export default function Act4_ReinforcementLearning({ onComplete }: { onComplete:
             <div className="text-center space-y-2 mb-2">
                 <h2 className="text-3xl font-bold">Act 4: Reinforcement Learning</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                    We don't tell the agent <strong>how</strong> to move. We just give points for winning.<br />
+                    We don&apos;t tell the agent <strong>how</strong> to move. We just give points for winning.<br />
                     <strong>Click on the grid to move the Goal. Watch the agent learn.</strong>
                 </p>
             </div>
@@ -150,7 +149,7 @@ export default function Act4_ReinforcementLearning({ onComplete }: { onComplete:
                     <div className="bg-indigo-50 dark:bg-indigo-900/10 p-6 rounded-xl border border-indigo-100 dark:border-indigo-800 text-center">
                         <div className="font-bold text-indigo-900 dark:text-indigo-200 mb-2">Agent Brain</div>
                         <div className="text-sm text-indigo-800 dark:text-indigo-300 italic mb-4 min-h-[40px]">
-                            "{message}"
+                            &quot;{message}&quot;
                         </div>
 
                         <button

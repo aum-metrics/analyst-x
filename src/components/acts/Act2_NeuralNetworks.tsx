@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BrainCircuit, RefreshCw, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import DeepDive from "../DeepDive";
 import clsx from "clsx";
 
@@ -15,7 +15,7 @@ export default function Act2_NeuralNetworks({ onComplete }: { onComplete: () => 
     const [w1, setW1] = useState(0.5); // Input 1 -> Hidden
     const [w2, setW2] = useState(0.5); // Input 2 -> Hidden
     const [w3, setW3] = useState(0.5); // Hidden -> Output
-    const [history, setHistory] = useState<number[]>([]);
+
     const [showDeepDive, setShowDeepDive] = useState(false);
     // Inputs (Static for this simple demo)
     const INPUTS = [1, 1];
@@ -57,7 +57,7 @@ export default function Act2_NeuralNetworks({ onComplete }: { onComplete: () => 
             <div className="text-center space-y-2 mb-4">
                 <h2 className="text-3xl font-bold">Act 2: Neural Networks</h2>
                 <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                    One formula isn't enough. We stack them into "neurons". <br />
+                    One formula isn&apos;t enough. We stack them into &quot;neurons&quot;. <br />
                     <strong>Send the error backwards to update the connections.</strong>
                 </p>
             </div>
